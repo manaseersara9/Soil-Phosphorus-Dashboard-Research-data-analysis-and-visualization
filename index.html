@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soil Phosphorus Dashboard – Jordan organic farms</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--side:#0a3a33;--bg:#e9f2ed;--card:#fff;--ink:#0d1f1b;--mut:#66796f;--g:#2fc476;--o:#e8693a;--dk:#08231e;--line:#d9e7e0;--land:#dce8e2;--sea:#f1f8f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061615;--card:#0e2827;--ink:#e6f2ed;--mut:#8aa59c;--dk:#031211;--line:#1c3a36;--land:#1b3835;--sea:#0a2120}}
+:root[data-theme="dark"]{--bg:#061615;--card:#0e2827;--ink:#e6f2ed;--mut:#8aa59c;--dk:#031211;--line:#1c3a36;--land:#1b3835;--sea:#0a2120}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:16px;max-width:1520px;margin:auto}
+aside{background:linear-gradient(180deg,#0b413a,#06251f);border-radius:22px;padding:22px 14px;color:#cfe8de;display:flex;flex-direction:column;gap:6px;position:sticky;top:16px;align-self:start;min-height:calc(100vh - 32px)}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;color:#fff;padding:0 8px 18px}
+aside button{all:unset;cursor:pointer;padding:11px 14px;border-radius:14px;font-weight:600;color:#cfe8de}
+aside button:hover,aside button:focus-visible{background:rgba(255,255,255,.09);outline:none}
+aside button.on{background:rgba(255,255,255,.12);color:#fff}
+.cite{margin-top:auto;background:linear-gradient(135deg,#0f7a4f,#2fc476);border-radius:18px;padding:16px;color:#fff;font-size:12.5px}
+.cite b{display:block;font-size:14px;margin-bottom:6px}
+main{min-width:0}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:6px 0 16px}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.4px}
+header p{margin:2px 0 0;color:var(--mut);max-width:56ch}
+.sl{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:9px;font-weight:600;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--dk);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--g)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}
+h3{margin:0;font-size:15px;font-weight:800}
+.sub{color:var(--mut);font-size:12px;margin:2px 0 8px}
+.k{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.k .v{font-size:30px;font-weight:800;letter-spacing:-.5px}.k .v small{font-size:14px;color:var(--mut);font-weight:600}
+.d{font-size:12px;font-weight:700}.up{color:#14a35c}.dn{color:var(--o)}
+.b{display:flex;gap:5px;align-items:flex-end;height:44px;width:70px}.b i{flex:1;border-radius:3px;min-height:4px}
+.ch{height:250px}.gau{height:140px}
+.big{text-align:center;font-size:42px;font-weight:800;line-height:1;margin-top:4px}
+.ls{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}
+.ls li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+.ls li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);margin:6px 8px 0 0}
+.ls span{flex:1}.ls b{color:var(--mut)}
+.map{height:340px;border-radius:12px;background:var(--sea);overflow:hidden}
+.cap{font-size:12px;color:var(--mut);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.cap i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pill{border-radius:44px;padding:16px 24px;display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.pill.dark{background:var(--dk);color:#fff}.pill.light{background:var(--card);border:1px solid var(--line)}
+.pill p{margin:0;font-size:12.5px;opacity:.75}.pill b{font-size:15px}
+.ring{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:conic-gradient(var(--c) var(--p),rgba(128,150,140,.25) 0)}
+.ring span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--dk);color:#fff;font-size:13px}
+.light .ring span{background:var(--card);color:var(--ink)}
+.mut{color:var(--mut)}
+.foot{font-size:12px;color:var(--mut);margin:4px 4px 10px}
+@media(max-width:1100px){.c3,.c4,.c5,.c6,.c7{grid-column:span 12}.g{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding:10px}aside{position:static;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}.logo{padding:0 10px 0 4px}.cite{display:none}}
+@media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.app{grid-template-columns:1fr;padding:0}aside{position:static;min-height:0;flex-direction:row;border-radius:14px;padding:10px 16px}aside button,.cite{display:none}.card,.pill{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="#2fc476" aria-hidden="true"><path d="M3 20c0-9 6-15 18-16-1 11-7 17-16 16l-2 2z"/></svg>SoilP Jordan</div>
+ <button class="on" data-t="top">Overview</button>
+ <button data-t="sMap">Study sites</button>
+ <button data-t="sDyn">Labile P dynamics</button>
+ <button data-t="sFrac">P fractions</button>
+ <div class="cite"><b>Source paper</b>Ammari, Al-Manaseer and Ateyyat (2026). Soil inorganic phosphorus fractions in calcareous soils under organic farming. Journal of Ecological Engineering 27(7), 394–405.</div>
+</aside>
+<main id="top">
+<header>
+ <div><h1>Soil phosphorus dashboard</h1><p>Inorganic P fractions on two organic farms in Jordan: Al-Tuneib (13 years organic) and Abu Obaida in the Jordan Valley (5 years).</p></div>
+ <div class="sl">
+  <div class="seg" id="fSite" role="group" aria-label="Site"><button class="on" data-v="all">Both sites</button><button data-v="AT">Al-Tuneib</button><button data-v="JV">Abu Obaida</button></div>
+  <div class="seg" id="fSys" role="group" aria-label="Cropping system"><button class="on" data-v="all">All systems</button><button data-v="GH">Greenhouse</button><button data-v="OF">Open field</button></div>
+ </div>
+</header>
+
+<div class="g">
+ <div class="card c4"><div class="sub">Olsen P at start of rotation</div><div class="k"><div><div class="v">94.0 <small>mg/kg</small></div><div class="d up">▲ 2.6× the Jordan Valley greenhouse</div><div class="sub">Al-Tuneib greenhouse, possible leaching risk</div></div><div class="b" id="k1"></div></div></div>
+ <div class="card c4"><div class="sub">Ca₂-P, Jordan Valley open field</div><div class="k"><div><div class="v" id="k2v"></div><div class="d up" id="k2d"></div><div class="sub">Most labile fraction, D1 to D3</div></div><div class="b" id="k2"></div></div></div>
+ <div class="card c4"><div class="sub">Ca₈-P, Jordan Valley open field</div><div class="k"><div><div class="v" id="k3v"></div><div class="d dn" id="k3d"></div><div class="sub">Moderately labile fraction, D1 to D3</div></div><div class="b" id="k3"></div></div></div>
+</div>
+
+<div class="g" id="sMap">
+ <div class="card c3"><h3>Ca₂-P and Ca₈-P link</h3><div class="sub">Pearson r, p &lt; 0.01</div>
+  <div class="gau" id="gau"></div><div class="big">0.79<span class="mut" style="font-size:16px"> mean |r|</span></div>
+  <ul class="ls" id="rl"></ul></div>
+ <div class="card c4" id="sDyn"><h3>Labile P over the season</h3><div class="sub">Ca₂-P rises while Ca₈-P falls (mg/kg)</div><div class="ch" id="line"></div></div>
+ <div class="card c5"><h3>Study sites in Jordan</h3><div class="sub">Jordan in green, neighbouring countries in grey</div><div class="map" id="map"></div>
+  <div class="cap"><span><i style="background:#2fc476"></i>Jordan</span><span><i style="background:#e8693a;border-radius:50%"></i>Study site (approximate position)</span></div></div>
+</div>
+
+<div class="g" id="sFrac">
+ <div class="c5">
+  <div class="pill dark"><div class="ring" style="--p:78.5%;--c:#e8693a"><span>0.79</span></div><div><b>Ca₈-P replenishes Ca₂-P</b><p>Correlation from -0.73 to -0.85 in all four systems. Time matters more than site or system.</p></div></div>
+  <div class="pill light"><div class="ring" style="--p:94%;--c:#2fc476"><span>94</span></div><div><b>Olsen P is not enough</b><p>No clear link to Ca₂-P and no threshold for organic farms. Test Ca₂-P and Ca₈-P too.</p></div></div>
+  <div class="card"><h3>Site conditions</h3><ul class="ls" style="margin-top:6px"><li><span>Elevation</span><b>768 m asl · 209 m bsl</b></li><li><span>Mean temperature</span><b>18.8 °C · 24.6 °C</b></li><li><span>Potential ET</span><b>1974 · 2200 mm</b></li><li><span>Climate (Köppen)</span><b>BSh · BWh</b></li></ul><div class="sub" style="margin-top:6px">Order: Al-Tuneib, Abu Obaida</div></div>
+ </div>
+ <div class="card c7"><h3>Inorganic P fractions by sampling date</h3><div class="sub">mg/kg, mean of the selected sites and systems. D1 early April, D2 end of May, D3 early July.</div><div class="ch" style="height:400px" id="bar"></div></div>
+</div>
+<div class="foot">Values: Tables 4 and 6 of the paper (n = 4 per mean; Olsen P n = 2) and correlations from the text. Site markers are approximate.</div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script>
+const F=['Ca₂-P','Ca₈-P','Al-P','Fe-P','O-P','Ca₁₀-P'],DL=['D1 early Apr','D2 end May','D3 early Jul'];
+const D={
+'JV-GH':[[139.8,183.3,482.8,533.8,293.4,717.7],[139.6,121.9,590.0,615.8,392.4,947.7],[169.7,71.9,675.8,589.8,622.9,963.2]],
+'AT-GH':[[132.8,192.8,604.2,657.2,460.6,864.4],[145.9,138.3,727.9,640.8,612.3,988.4],[156.8,88.3,763.8,528.1,838.7,993.9]],
+'JV-OF':[[135.1,215.3,401.8,452.9,288.8,718.5],[140.6,125.0,583.5,603.6,381.3,935.2],[204.9,75.0,675.9,586.5,619.4,950.7]],
+'AT-OF':[[143.3,203.2,580.5,631.7,385.7,762.7],[144.7,145.6,717.9,629.6,601.7,971.2],[157.4,95.6,637.0,426.0,653.1,982.1]]};
+const R=[['Al-Tuneib greenhouse',-.85],['Al-Tuneib open field',-.79],['Abu Obaida open field',-.77],['Abu Obaida greenhouse',-.73]];
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const bars=(id,v,c)=>{const m=Math.max(...v);$(id).innerHTML=v.map((x,i)=>`<i style="height:${Math.round(x/m*100)}%;background:${Array.isArray(c)?c[i]:c}"></i>`).join('')};
+const MUT=css('--mut'),LN=css('--line'),charts=[];
+// KPIs
+bars('k1',[35.8,38.5,94,59],['#9be3bd','#9be3bd','#2fc476','#9be3bd']);
+const c2=D['JV-OF'].map(d=>d[0]),c8=D['JV-OF'].map(d=>d[1]);
+$('k2v').innerHTML=c2[2].toFixed(1)+' <small>mg/kg</small>';$('k2d').textContent='▲ '+((c2[2]/c2[0]-1)*100).toFixed(1)+'% since D1';bars('k2',c2,'#2fc476');
+$('k3v').innerHTML=c8[2].toFixed(1)+' <small>mg/kg</small>';$('k3d').textContent='▼ '+((1-c8[2]/c8[0])*100).toFixed(1)+'% since D1';bars('k3',c8,'#e8693a');
+// correlation card
+$('rl').innerHTML=R.map(r=>`<li><span>${r[0]}</span><b>r = ${r[1].toFixed(2)}</b></li>`).join('');
+const gc=echarts.init($('gau'));charts.push(gc);
+gc.setOption({series:[{type:'gauge',startAngle:180,endAngle:0,min:0,max:1,radius:'125%',center:['50%','88%'],axisLine:{lineStyle:{width:18,color:[[.785,'#2fc476'],[1,LN]]}},pointer:{show:false},axisTick:{show:false},splitLine:{show:false},axisLabel:{show:false},detail:{show:false},data:[{value:.785}]}]});
+// filters
+const S={site:'all',sys:'all'};
+function avg(){const ks=Object.keys(D).filter(k=>(S.site=='all'||k.startsWith(S.site))&&(S.sys=='all'||k.endsWith(S.sys)));
+ return [0,1,2].map(d=>F.map((_,f)=>+(ks.reduce((a,k)=>a+D[k][d][f],0)/ks.length).toFixed(1)));}
+const lc=echarts.init($('line')),bc=echarts.init($('bar'));charts.push(lc,bc);
+const ax={axisLabel:{color:MUT},axisLine:{lineStyle:{color:LN}},axisTick:{show:false}},yx={axisLabel:{color:MUT},splitLine:{lineStyle:{color:LN}},axisLine:{show:false}};
+function draw(){const a=avg();
+ lc.setOption({color:['#2fc476','#e8693a'],tooltip:{trigger:'axis'},legend:{data:['Ca₂-P','Ca₈-P'],textStyle:{color:MUT},top:0},grid:{left:44,right:16,top:34,bottom:28},
+  xAxis:Object.assign({type:'category',data:DL},ax),yAxis:Object.assign({type:'value',min:0},yx),
+  series:[0,1].map(f=>({name:F[f],type:'line',smooth:true,symbolSize:9,lineStyle:{width:3},areaStyle:{opacity:.1},data:a.map(d=>d[f])}))},true);
+ bc.setOption({color:['#a8e6c6','#2fc476','#0d6b52'],tooltip:{trigger:'axis'},legend:{data:DL,textStyle:{color:MUT},top:0},grid:{left:48,right:12,top:36,bottom:28},
+  xAxis:Object.assign({type:'category',data:F},ax),yAxis:Object.assign({type:'value'},yx),
+  series:DL.map((n,i)=>({name:n,type:'bar',barGap:'8%',itemStyle:{borderRadius:[4,4,0,0]},data:a[i]}))},true);}
+draw();
+[['fSite','site'],['fSys','sys']].forEach(([id,key])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ [...$(id).children].forEach(x=>x.classList.toggle('on',x===b));S[key]=b.dataset.v;draw();}));
+// nav
+document.querySelectorAll('aside button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('aside button').forEach(x=>x.classList.toggle('on',x===b));$(b.dataset.t).scrollIntoView({behavior:'smooth'});}));
+// real map of Jordan and neighbours
+if(!echarts.getMap('world')){$('map').innerHTML='<p class="mut" style="padding:16px">Map data could not load. Check the connection and reload.</p>';}
+else{const m=echarts.init($('map'));charts.push(m);
+ const nb=['Saudi Arabia','Iraq','Syria','Palestine','Egypt','Lebanon'];
+ m.setOption({tooltip:{formatter:p=>p.seriesType=='effectScatter'?`<b>${p.name}</b><br>${p.data.info}`:(p.name=='Israel'?'':p.name)},
+  geo:{map:'world',roam:true,center:[36.3,31.1],zoom:22,itemStyle:{areaColor:css('--land'),borderColor:css('--card'),borderWidth:1},label:{show:false},emphasis:{itemStyle:{areaColor:css('--land')},label:{show:false}},
+   regions:[{name:'Jordan',itemStyle:{areaColor:'#2fc476',borderColor:'#0d6b52',borderWidth:1.6},emphasis:{itemStyle:{areaColor:'#27b56a'},label:{show:true}},label:{show:true,color:'#06382c',fontWeight:800,fontSize:13,formatter:'Jordan'}}]
+    .concat(nb.map(n=>({name:n,label:{show:true,color:MUT,fontSize:10}})))},
+  series:[{type:'effectScatter',coordinateSystem:'geo',symbolSize:12,rippleEffect:{scale:3.5,brushType:'stroke'},itemStyle:{color:'#e8693a',borderColor:'#fff',borderWidth:2},
+   label:{show:true,formatter:'{b}',color:'#0d1f1b',fontWeight:700,fontSize:11,textBorderColor:'#fff',textBorderWidth:3},
+   data:[{name:'Al-Tuneib (Amman)',value:[35.93,31.86],label:{position:'right'},info:'768 m above sea level · 18.8 °C · 13 years organic · 45 ha'},
+         {name:'Abu Obaida (Jordan Valley)',value:[35.62,32.34],label:{position:'left'},info:'209 m below sea level · 24.6 °C · 5 years organic · 5 ha'}]}]});}
+window.addEventListener('resize',()=>charts.forEach(c=>c.resize()));
+window.addEventListener('beforeprint',()=>setTimeout(()=>charts.forEach(c=>c.resize()),50));
+</script>
+</body>
+</html>
